@@ -1,11 +1,12 @@
 # HFlow320 revision reproducibility
 
-Run these commands from the repository root. The two table checks need only
+Run these commands from the repository root. The three checks below need only
 Python's standard library:
 
 ```sh
 python3 reproducibility/replay_tables.py
 python3 reproducibility/check_evidence.py
+python3 reproducibility/source_image_replays/check.py
 ```
 
 | Evidence | What it checks |
@@ -13,6 +14,7 @@ python3 reproducibility/check_evidence.py
 | `replay_tables.py` and `table_inputs.json` | Rebuild the matched-IDNet table entries and exploratory four-roster summaries from saved statistics. |
 | `diagnostics/benchmark_scores.zip` | Per-frame score columns for the corrected EmFlow benchmark (three seeds), frozen E-RAFT and IDNet benchmarks, and fixed-update training-size sweep (nine runs). The audit verifies 5,539 frame/mask associations independent of row order, the canonical mask digest and reaggregated metrics. Frozen results are not matched-training runs. |
 | `diagnostics/identity_motion_epe.csv` and `mvsec_low_label_paired_deltas.csv` | Transcribed grouped-split and limited-label transfer summaries. No independent inference or rerun is implied by these CSVs. |
+| [`source_image_replays/`](source_image_replays/) | Saved paired scores and a standard-library table check for all six Section VI-D source-image noise, simulator, focal and overlay contrasts. |
 | [`blender_fixture/`](blender_fixture/) | The original procedural 3D scene, its frozen synthetic stimuli and flow labels, and the reported view/occlusion score rows. The offline audit recomputes the reported EPE and actor coverage changes. |
 
 The ZIP of benchmark scores retains only public-dataset sequence/frame keys,
