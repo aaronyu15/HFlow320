@@ -1,0 +1,482 @@
+{
+  "m0_w0/front": {
+    "camera_yaw_degrees": 0,
+    "occluder": false,
+    "actor_visible_pixels": 6921,
+    "flow_valid_pixels": 6082,
+    "mean_flow_px": 1.749613642692566,
+    "t0": 0.08,
+    "t1": 0.11333333333333334,
+    "frames": 14
+  },
+  "m0_w0/yaw35": {
+    "camera_yaw_degrees": 35,
+    "occluder": false,
+    "actor_visible_pixels": 6360,
+    "flow_valid_pixels": 5535,
+    "mean_flow_px": 2.44466233253479,
+    "t0": 0.08,
+    "t1": 0.11333333333333334,
+    "frames": 14
+  },
+  "m0_w0/occluded": {
+    "camera_yaw_degrees": 0,
+    "occluder": true,
+    "actor_visible_pixels": 4664,
+    "flow_valid_pixels": 3677,
+    "mean_flow_px": 1.8986793756484985,
+    "t0": 0.08,
+    "t1": 0.11333333333333334,
+    "frames": 14
+  },
+  "m0_w0/yaw35_occluded": {
+    "camera_yaw_degrees": 35,
+    "occluder": true,
+    "actor_visible_pixels": 4538,
+    "flow_valid_pixels": 3722,
+    "mean_flow_px": 2.597313165664673,
+    "t0": 0.08,
+    "t1": 0.11333333333333334,
+    "frames": 14
+  },
+  "m0_w1/front": {
+    "camera_yaw_degrees": 0,
+    "occluder": false,
+    "actor_visible_pixels": 6762,
+    "flow_valid_pixels": 6666,
+    "mean_flow_px": 2.2500126361846924,
+    "t0": 0.18,
+    "t1": 0.21333333333333332,
+    "frames": 14
+  },
+  "m0_w1/yaw35": {
+    "camera_yaw_degrees": 35,
+    "occluder": false,
+    "actor_visible_pixels": 6595,
+    "flow_valid_pixels": 6468,
+    "mean_flow_px": 2.532275676727295,
+    "t0": 0.18,
+    "t1": 0.21333333333333332,
+    "frames": 14
+  },
+  "m0_w1/occluded": {
+    "camera_yaw_degrees": 0,
+    "occluder": true,
+    "actor_visible_pixels": 4288,
+    "flow_valid_pixels": 4089,
+    "mean_flow_px": 2.443920850753784,
+    "t0": 0.18,
+    "t1": 0.21333333333333332,
+    "frames": 14
+  },
+  "m0_w1/yaw35_occluded": {
+    "camera_yaw_degrees": 35,
+    "occluder": true,
+    "actor_visible_pixels": 5173,
+    "flow_valid_pixels": 5048,
+    "mean_flow_px": 2.659043550491333,
+    "t0": 0.18,
+    "t1": 0.21333333333333332,
+    "frames": 14
+  },
+  "m0_w2/front": {
+    "camera_yaw_degrees": 0,
+    "occluder": false,
+    "actor_visible_pixels": 6704,
+    "flow_valid_pixels": 6646,
+    "mean_flow_px": 2.700289011001587,
+    "t0": 0.28,
+    "t1": 0.31333333333333335,
+    "frames": 14
+  },
+  "m0_w2/yaw35": {
+    "camera_yaw_degrees": 35,
+    "occluder": false,
+    "actor_visible_pixels": 6659,
+    "flow_valid_pixels": 6601,
+    "mean_flow_px": 2.6094396114349365,
+    "t0": 0.28,
+    "t1": 0.31333333333333335,
+    "frames": 14
+  },
+  "m0_w2/occluded": {
+    "camera_yaw_degrees": 0,
+    "occluder": true,
+    "actor_visible_pixels": 4066,
+    "flow_valid_pixels": 3825,
+    "mean_flow_px": 3.1641740798950195,
+    "t0": 0.28,
+    "t1": 0.31333333333333335,
+    "frames": 14
+  },
+  "m0_w2/yaw35_occluded": {
+    "camera_yaw_degrees": 35,
+    "occluder": true,
+    "actor_visible_pixels": 5591,
+    "flow_valid_pixels": 5427,
+    "mean_flow_px": 2.3562698364257812,
+    "t0": 0.28,
+    "t1": 0.31333333333333335,
+    "frames": 14
+  },
+  "m0_w3/front": {
+    "camera_yaw_degrees": 0,
+    "occluder": false,
+    "actor_visible_pixels": 6703,
+    "flow_valid_pixels": 5874,
+    "mean_flow_px": 2.31819224357605,
+    "t0": 0.38,
+    "t1": 0.41333333333333333,
+    "frames": 14
+  },
+  "m0_w3/yaw35": {
+    "camera_yaw_degrees": 35,
+    "occluder": false,
+    "actor_visible_pixels": 6768,
+    "flow_valid_pixels": 5832,
+    "mean_flow_px": 1.905659794807434,
+    "t0": 0.38,
+    "t1": 0.41333333333333333,
+    "frames": 14
+  },
+  "m0_w3/occluded": {
+    "camera_yaw_degrees": 0,
+    "occluder": true,
+    "actor_visible_pixels": 3971,
+    "flow_valid_pixels": 3067,
+    "mean_flow_px": 2.667200803756714,
+    "t0": 0.38,
+    "t1": 0.41333333333333333,
+    "frames": 14
+  },
+  "m0_w3/yaw35_occluded": {
+    "camera_yaw_degrees": 35,
+    "occluder": true,
+    "actor_visible_pixels": 6026,
+    "flow_valid_pixels": 5134,
+    "mean_flow_px": 1.6229095458984375,
+    "t0": 0.38,
+    "t1": 0.41333333333333333,
+    "frames": 14
+  },
+  "m1_w0/front": {
+    "camera_yaw_degrees": 0,
+    "occluder": false,
+    "actor_visible_pixels": 6918,
+    "flow_valid_pixels": 6550,
+    "mean_flow_px": 1.9372870922088623,
+    "t0": 0.08,
+    "t1": 0.11333333333333334,
+    "frames": 14
+  },
+  "m1_w0/yaw35": {
+    "camera_yaw_degrees": 35,
+    "occluder": false,
+    "actor_visible_pixels": 6222,
+    "flow_valid_pixels": 5922,
+    "mean_flow_px": 1.3663209676742554,
+    "t0": 0.08,
+    "t1": 0.11333333333333334,
+    "frames": 14
+  },
+  "m1_w0/occluded": {
+    "camera_yaw_degrees": 0,
+    "occluder": true,
+    "actor_visible_pixels": 4968,
+    "flow_valid_pixels": 4614,
+    "mean_flow_px": 1.9730732440948486,
+    "t0": 0.08,
+    "t1": 0.11333333333333334,
+    "frames": 14
+  },
+  "m1_w0/yaw35_occluded": {
+    "camera_yaw_degrees": 35,
+    "occluder": true,
+    "actor_visible_pixels": 4124,
+    "flow_valid_pixels": 3785,
+    "mean_flow_px": 1.8053182363510132,
+    "t0": 0.08,
+    "t1": 0.11333333333333334,
+    "frames": 14
+  },
+  "m1_w1/front": {
+    "camera_yaw_degrees": 0,
+    "occluder": false,
+    "actor_visible_pixels": 6779,
+    "flow_valid_pixels": 6591,
+    "mean_flow_px": 2.032835006713867,
+    "t0": 0.18,
+    "t1": 0.21333333333333332,
+    "frames": 14
+  },
+  "m1_w1/yaw35": {
+    "camera_yaw_degrees": 35,
+    "occluder": false,
+    "actor_visible_pixels": 6239,
+    "flow_valid_pixels": 6027,
+    "mean_flow_px": 1.817125678062439,
+    "t0": 0.18,
+    "t1": 0.21333333333333332,
+    "frames": 14
+  },
+  "m1_w1/occluded": {
+    "camera_yaw_degrees": 0,
+    "occluder": true,
+    "actor_visible_pixels": 5232,
+    "flow_valid_pixels": 5105,
+    "mean_flow_px": 1.903960943222046,
+    "t0": 0.18,
+    "t1": 0.21333333333333332,
+    "frames": 14
+  },
+  "m1_w1/yaw35_occluded": {
+    "camera_yaw_degrees": 35,
+    "occluder": true,
+    "actor_visible_pixels": 4024,
+    "flow_valid_pixels": 3753,
+    "mean_flow_px": 1.7023084163665771,
+    "t0": 0.18,
+    "t1": 0.21333333333333332,
+    "frames": 14
+  },
+  "m1_w2/front": {
+    "camera_yaw_degrees": 0,
+    "occluder": false,
+    "actor_visible_pixels": 6705,
+    "flow_valid_pixels": 6665,
+    "mean_flow_px": 1.2924935817718506,
+    "t0": 0.28,
+    "t1": 0.31333333333333335,
+    "frames": 14
+  },
+  "m1_w2/yaw35": {
+    "camera_yaw_degrees": 35,
+    "occluder": false,
+    "actor_visible_pixels": 6181,
+    "flow_valid_pixels": 6117,
+    "mean_flow_px": 1.0170302391052246,
+    "t0": 0.28,
+    "t1": 0.31333333333333335,
+    "frames": 14
+  },
+  "m1_w2/occluded": {
+    "camera_yaw_degrees": 0,
+    "occluder": true,
+    "actor_visible_pixels": 5486,
+    "flow_valid_pixels": 5459,
+    "mean_flow_px": 1.2751643657684326,
+    "t0": 0.28,
+    "t1": 0.31333333333333335,
+    "frames": 14
+  },
+  "m1_w2/yaw35_occluded": {
+    "camera_yaw_degrees": 35,
+    "occluder": true,
+    "actor_visible_pixels": 3851,
+    "flow_valid_pixels": 3716,
+    "mean_flow_px": 1.1048846244812012,
+    "t0": 0.28,
+    "t1": 0.31333333333333335,
+    "frames": 14
+  },
+  "m1_w3/front": {
+    "camera_yaw_degrees": 0,
+    "occluder": false,
+    "actor_visible_pixels": 6723,
+    "flow_valid_pixels": 6686,
+    "mean_flow_px": 1.603932499885559,
+    "t0": 0.38,
+    "t1": 0.41333333333333333,
+    "frames": 14
+  },
+  "m1_w3/yaw35": {
+    "camera_yaw_degrees": 35,
+    "occluder": false,
+    "actor_visible_pixels": 6051,
+    "flow_valid_pixels": 6005,
+    "mean_flow_px": 1.498862385749817,
+    "t0": 0.38,
+    "t1": 0.41333333333333333,
+    "frames": 14
+  },
+  "m1_w3/occluded": {
+    "camera_yaw_degrees": 0,
+    "occluder": true,
+    "actor_visible_pixels": 5738,
+    "flow_valid_pixels": 5703,
+    "mean_flow_px": 1.5975251197814941,
+    "t0": 0.38,
+    "t1": 0.41333333333333333,
+    "frames": 14
+  },
+  "m1_w3/yaw35_occluded": {
+    "camera_yaw_degrees": 35,
+    "occluder": true,
+    "actor_visible_pixels": 3607,
+    "flow_valid_pixels": 3470,
+    "mean_flow_px": 1.535351276397705,
+    "t0": 0.38,
+    "t1": 0.41333333333333333,
+    "frames": 14
+  },
+  "m2_w0/front": {
+    "camera_yaw_degrees": 0,
+    "occluder": false,
+    "actor_visible_pixels": 6916,
+    "flow_valid_pixels": 6182,
+    "mean_flow_px": 1.9969334602355957,
+    "t0": 0.08,
+    "t1": 0.11333333333333334,
+    "frames": 14
+  },
+  "m2_w0/yaw35": {
+    "camera_yaw_degrees": 35,
+    "occluder": false,
+    "actor_visible_pixels": 6327,
+    "flow_valid_pixels": 5731,
+    "mean_flow_px": 2.811948299407959,
+    "t0": 0.08,
+    "t1": 0.11333333333333334,
+    "frames": 14
+  },
+  "m2_w0/occluded": {
+    "camera_yaw_degrees": 0,
+    "occluder": true,
+    "actor_visible_pixels": 4696,
+    "flow_valid_pixels": 3887,
+    "mean_flow_px": 2.259068727493286,
+    "t0": 0.08,
+    "t1": 0.11333333333333334,
+    "frames": 14
+  },
+  "m2_w0/yaw35_occluded": {
+    "camera_yaw_degrees": 35,
+    "occluder": true,
+    "actor_visible_pixels": 4450,
+    "flow_valid_pixels": 3848,
+    "mean_flow_px": 3.2885425090789795,
+    "t0": 0.08,
+    "t1": 0.11333333333333334,
+    "frames": 14
+  },
+  "m2_w1/front": {
+    "camera_yaw_degrees": 0,
+    "occluder": false,
+    "actor_visible_pixels": 6768,
+    "flow_valid_pixels": 6694,
+    "mean_flow_px": 1.7752543687820435,
+    "t0": 0.18,
+    "t1": 0.21333333333333332,
+    "frames": 14
+  },
+  "m2_w1/yaw35": {
+    "camera_yaw_degrees": 35,
+    "occluder": false,
+    "actor_visible_pixels": 6548,
+    "flow_valid_pixels": 6422,
+    "mean_flow_px": 2.0847902297973633,
+    "t0": 0.18,
+    "t1": 0.21333333333333332,
+    "frames": 14
+  },
+  "m2_w1/occluded": {
+    "camera_yaw_degrees": 0,
+    "occluder": true,
+    "actor_visible_pixels": 4484,
+    "flow_valid_pixels": 4330,
+    "mean_flow_px": 2.028282642364502,
+    "t0": 0.18,
+    "t1": 0.21333333333333332,
+    "frames": 14
+  },
+  "m2_w1/yaw35_occluded": {
+    "camera_yaw_degrees": 35,
+    "occluder": true,
+    "actor_visible_pixels": 4963,
+    "flow_valid_pixels": 4813,
+    "mean_flow_px": 2.173450231552124,
+    "t0": 0.18,
+    "t1": 0.21333333333333332,
+    "frames": 14
+  },
+  "m2_w2/front": {
+    "camera_yaw_degrees": 0,
+    "occluder": false,
+    "actor_visible_pixels": 6730,
+    "flow_valid_pixels": 6626,
+    "mean_flow_px": 2.0174663066864014,
+    "t0": 0.28,
+    "t1": 0.31333333333333335,
+    "frames": 14
+  },
+  "m2_w2/yaw35": {
+    "camera_yaw_degrees": 35,
+    "occluder": false,
+    "actor_visible_pixels": 6546,
+    "flow_valid_pixels": 6424,
+    "mean_flow_px": 2.0213470458984375,
+    "t0": 0.28,
+    "t1": 0.31333333333333335,
+    "frames": 14
+  },
+  "m2_w2/occluded": {
+    "camera_yaw_degrees": 0,
+    "occluder": true,
+    "actor_visible_pixels": 4451,
+    "flow_valid_pixels": 4224,
+    "mean_flow_px": 2.4005625247955322,
+    "t0": 0.28,
+    "t1": 0.31333333333333335,
+    "frames": 14
+  },
+  "m2_w2/yaw35_occluded": {
+    "camera_yaw_degrees": 35,
+    "occluder": true,
+    "actor_visible_pixels": 5107,
+    "flow_valid_pixels": 5039,
+    "mean_flow_px": 1.6569316387176514,
+    "t0": 0.28,
+    "t1": 0.31333333333333335,
+    "frames": 14
+  },
+  "m2_w3/front": {
+    "camera_yaw_degrees": 0,
+    "occluder": false,
+    "actor_visible_pixels": 6674,
+    "flow_valid_pixels": 6461,
+    "mean_flow_px": 2.3544235229492188,
+    "t0": 0.38,
+    "t1": 0.41333333333333333,
+    "frames": 14
+  },
+  "m2_w3/yaw35": {
+    "camera_yaw_degrees": 35,
+    "occluder": false,
+    "actor_visible_pixels": 6491,
+    "flow_valid_pixels": 6201,
+    "mean_flow_px": 2.6520395278930664,
+    "t0": 0.38,
+    "t1": 0.41333333333333333,
+    "frames": 14
+  },
+  "m2_w3/occluded": {
+    "camera_yaw_degrees": 0,
+    "occluder": true,
+    "actor_visible_pixels": 4193,
+    "flow_valid_pixels": 3810,
+    "mean_flow_px": 2.133941888809204,
+    "t0": 0.38,
+    "t1": 0.41333333333333333,
+    "frames": 14
+  },
+  "m2_w3/yaw35_occluded": {
+    "camera_yaw_degrees": 35,
+    "occluder": true,
+    "actor_visible_pixels": 5448,
+    "flow_valid_pixels": 5236,
+    "mean_flow_px": 2.7305843830108643,
+    "t0": 0.38,
+    "t1": 0.41333333333333333,
+    "frames": 14
+  }
+}

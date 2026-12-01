@@ -180,6 +180,10 @@ are included in these replay files. The HFlow320 data are credited above; the
 compared IDNet method is Wu et al., *Iterative Deblurring for Event-based
 Optical Flow*, CVPR 2024.
 
+The [reproducibility index](reproducibility/) also links to saved benchmark
+score audits, diagnostic summaries, and the procedural Blender view/occlusion
+fixture and its reported results.
+
 ## Model profile
 
 ```bash

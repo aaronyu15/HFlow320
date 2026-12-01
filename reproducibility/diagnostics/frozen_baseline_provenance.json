@@ -1,0 +1,22 @@
+{
+  "scope": "Frozen DSEC-pretrained ZERO-SHOT references, not matched HFlow training",
+  "cpu_only": true,
+  "threads": 2,
+  "torch": "2.4.0+cu121",
+  "window_us": 33333,
+  "eraft_extra_preceding_context_us": 33333,
+  "training_domain_window_us": 100000,
+  "models": {
+    "eraft": {
+      "weight_sha256": "82dc19a46f7a3b21121be7e99079ff6a6d14b1525ca74264be86ca93285bae49",
+      "code_commit": "c58ce0524ea0ebfa9849991caafb547f44fe9bfd"
+    },
+    "idnet": {
+      "weight_sha256": "044d107030c4d2f7fdaa3d41bf48d84960384bb6864af9e5639e6577651f2095",
+      "code_commit": "de142df364cbbbc8b81ed72a4a94cca9fd8adab6"
+    }
+  },
+  "expected_pairs": 5539,
+  "expected_common256_hash": "0c2ceff0ef384ee1f34d3b448a356b423888f8f56eeed54e9fcd6f4a649fa01b",
+  "contract": "See ../PILOT_REPORT.md. Native320 output, center[32:288] scoring. Fixed endpoint anchored input; mask entire stored half-open interval. No scaling."
+}
