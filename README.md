@@ -104,15 +104,15 @@ python examples/visualize_dataset_sample.py \
 
 Each target is the forward displacement between consecutive 30 FPS frames. The model input ends at the target endpoint and spans 33,333 μs. EmFlow divides this window into five temporal bins.
 
-The canonical evaluation mask is the intersection of the stored flow-valid mask and the pixels containing at least one raw event during the stored target interval. It is constructed from the inclusive `frame_event_start` and `frame_event_end` indices before voxelization. The first target in every test sequence is omitted, leaving 5,539 evaluated frames. Results are unweighted means of finite per-frame values at the original 320 × 320 coordinates.
+The canonical evaluation mask intersects the stored flow-valid mask with occupancy from raw events in the stored target interval. `frame_event_start` is inclusive and `frame_event_end` is **exclusive**. The model uses the fixed half-open time window ending at the target endpoint, while the mask uses the stored half-open target interval. Integer rounding can make the stored interval one microsecond longer than the fixed input duration. The first target in every test sequence is omitted, leaving 5,539 evaluated frames. The corrected benchmark scores the central 256 × 256 pixels without spatial or flow-vector rescaling, then averages finite per-frame values with equal frame weights.
 
-The evaluator reports endpoint error (EPE), the combined absolute/relative outlier rate `O_3,5`, average angular error (AAE), frame count, and canonical-mask coverage. AAE excludes target magnitudes at or below 0.1 px. Run the mask and metric self-check with:
+The evaluator reports EPE, AAE, both the strict >3 px outlier rate and the combined >3 px and >5% rate `O_3,5`, plus frame count and canonical-mask coverage. AAE uses augmented vectors and excludes target magnitudes at or below 0.1 px; 5,248 frames contribute finite AAE on the corrected common support. Run the boundary and metric regression check with:
 
 ```bash
-python tools/canonical_mask_selfcheck.py
+python tools/canonical_mask_selfcheck.py --require-hdf5
 ```
 
-The optional `--common-crop 256 256` argument applies the shared center crop used for descriptive reference-model comparisons. Those values should not be mixed with the full-resolution primary benchmark.
+For this benchmark pass `--common-crop 256 256`, `--skip-first-frame`, and `--eval-window-us 33333`. The 5,539-frame corrected support has aggregate mask SHA-256 `0c2ceff0ef384ee1f34d3b448a356b423888f8f56eeed54e9fcd6f4a649fa01b`. Full-resolution results and different boundary conventions are not comparable by score subtraction alone.
 
 ## Smoke test
 
@@ -137,7 +137,7 @@ Train the three baseline seeds with the final epoch-50 checkpoint as the reporti
 ```bash
 for seed in 1 2 3; do
   python train.py \
-    --config snn/configs/event_snn_lite.yaml \
+    --config snn/configs/hflow320_half_open_33333.yaml \
     --train-data-root data/hflow320/train_set \
     --val-data-root data/hflow320/valid_set \
     --seed "$seed" \
@@ -155,16 +155,30 @@ Evaluate each final checkpoint on the primary test protocol:
 for seed in 1 2 3; do
   python evaluate.py \
     --checkpoint "checkpoints/emflow_seed${seed}/checkpoint_epoch_50.pth" \
-    --config snn/configs/event_snn_lite.yaml \
+    --config snn/configs/hflow320_half_open_33333.yaml \
     --data-root data/hflow320/test_set \
     --eval-window-us 33333 \
     --skip-first-frame \
+    --common-crop 256 256 \
+    --strict-load \
     --no-log \
     --name "emflow_seed${seed}_test"
 done
 ```
 
-Each run writes a summary and `per_sample_metrics.csv` under `logs/<name>/`. Across the three reported seeds, EmFlow obtains 2.3029 ± 0.0108 px EPE, 24.21 ± 0.30% `O_3,5`, and 34.11° ± 0.01° AAE. These uncertainties are the sample standard deviations of the three run-level means. The mean canonical-mask coverage is 4.92%.
+Each run writes a summary and `per_sample_metrics.csv` under `logs/<name>/`. Recorded half-open runs report EPE 2.3769 ± 0.0405 px, AAE 33.6812° ± 0.8138°, and strict >3 px 25.2098 ± 0.5804% (mean ± sample SD over three fixed final checkpoints). Exact agreement requires the audited checkpoints, data, and protocol; the commands alone do not certify reproduction.
+
+The older full-resolution 2.3029 ± 0.0108 px EPE result used the historical endpoint-inclusive loader and mask, which included one extra event. Its reported `O_3,5` rate is not a strict >3 px rate. Do not use that historical row as a target for the corrected commands.
+
+## Replay comparison tables from saved statistics
+
+Run `python3 reproducibility/replay_tables.py` from the repository root. It uses
+the Python standard library and the adjacent `table_inputs.json` to regenerate
+the matched IDNet–EmFlow and exploratory roster summary values. This replay
+does not train models or score the recordings. No model weights or recordings
+are included in these replay files. The HFlow320 data are credited above; the
+compared IDNet method is Wu et al., *Iterative Deblurring for Event-based
+Optical Flow*, CVPR 2024.
 
 ## Model profile
 

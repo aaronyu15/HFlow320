@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import hashlib
-from typing import Dict, Optional, Tuple
+from typing import TYPE_CHECKING, Dict, Optional, Tuple
 
-import h5py
 import numpy as np
+
+if TYPE_CHECKING:
+    import h5py
 
 
 def _normalize_flow_hw2(flow: np.ndarray) -> np.ndarray:
@@ -31,6 +33,24 @@ def _normalize_mask_hw(mask: np.ndarray) -> np.ndarray:
     return mask > 0.5
 
 
+def fixed_input_event_bounds(
+    event_timestamps,
+    target_end_us: float,
+    window_us: float,
+    exclusive_end: int,
+) -> tuple[int, int]:
+    """Resolve a fixed preceding window, excluding the stored end event."""
+    if not 0 <= exclusive_end <= len(event_timestamps):
+        raise ValueError(f"Stored exclusive event end is out of range: {exclusive_end}")
+    if not np.isfinite(target_end_us) or not np.isfinite(window_us) or window_us <= 0:
+        raise ValueError("Invalid fixed input window")
+    prefix = event_timestamps[:exclusive_end]
+    if len(prefix) and prefix[-1] >= target_end_us:
+        raise ValueError("Stored end index includes an event at or after the target endpoint")
+    start = int(np.searchsorted(prefix, target_end_us - window_us, side="left"))
+    return start, exclusive_end
+
+
 def resolve_target_interval_bounds(
     flow_h5: h5py.File,
     event_h5: h5py.File,
@@ -40,8 +60,10 @@ def resolve_target_interval_bounds(
     """Return the half-open raw-event slice for one stored target interval."""
     if 'flow/frame_event_start' in flow_h5 and 'flow/frame_event_end' in flow_h5:
         start_idx = int(flow_h5['flow/frame_event_start'][frame_idx])
-        end_idx = int(flow_h5['flow/frame_event_end'][frame_idx]) + 1
-        return max(0, start_idx), max(start_idx, end_idx)
+        end_idx = int(flow_h5['flow/frame_event_end'][frame_idx])
+        if not 0 <= start_idx <= end_idx <= len(event_h5['events/t']):
+            raise ValueError(f"Invalid stored event interval: [{start_idx}, {end_idx})")
+        return start_idx, end_idx
 
     all_t = event_h5['events/t']
     if 'flow/event_start' in flow_h5 and 'flow/event_end' in flow_h5:
@@ -84,6 +106,8 @@ def load_target_interval_event_mask(
     width: int,
     num_frames: Optional[int] = None,
 ) -> Dict[str, np.ndarray | int]:
+    import h5py
+
     with h5py.File(event_h5_path, 'r') as event_h5, h5py.File(flow_h5_path, 'r') as flow_h5:
         start_idx, end_idx = resolve_target_interval_bounds(
             flow_h5=flow_h5,
@@ -166,6 +190,7 @@ def masked_flow_metrics_numpy(
             'epe': float('nan'),
             'aae_deg': float('nan'),
             'outlier_pct': float('nan'),
+            'strict_gt3_pct': float('nan'),
             'valid_pixels': valid_pixels,
             'support_pixels': support_pixels,
             'coverage_pct': coverage,
@@ -187,6 +212,7 @@ def masked_flow_metrics_numpy(
         'epe': float(np.mean(error[support])),
         'aae_deg': float(np.mean(angular_error[angular_support])) if angular_support.any() else float('nan'),
         'outlier_pct': float(np.mean(outlier[support]) * 100.0),
+        'strict_gt3_pct': float(np.mean(error[support] > 3.0) * 100.0),
         'valid_pixels': valid_pixels,
         'support_pixels': support_pixels,
         'coverage_pct': coverage,

@@ -7,6 +7,8 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 from pathlib import Path
+
+from hflow320_eval_utils import fixed_input_event_bounds
 from typing import Dict, List, Optional
 import h5py
 import sys
@@ -132,7 +134,7 @@ class OpticalFlowDataset(Dataset):
         with h5py.File(sample_info['flow_h5_path'], 'r') as f:
             flow_data = f['flow/forward'][frame_idx]          # [H, W, 2]
             valid_data = f['flow/valid'][frame_idx]           # [H, W, 1]
-            event_end_idx = int(f['flow/frame_event_end'][frame_idx])  # last event index for this frame
+            event_end_idx = int(f['flow/frame_event_end'][frame_idx])  # exclusive end index for this frame
             event_start_idx = int(f['flow/frame_event_start'][frame_idx])  # first event index for this frame
             event_end_time = float(f['flow/event_end'][frame_idx])      # absolute end time (us)
             event_start_time = float(f['flow/event_start'][frame_idx])  # absolute start time (us)
@@ -148,13 +150,9 @@ class OpticalFlowDataset(Dataset):
                     if self.fixed_window_us is not None
                     else self.num_bins * self.bin_interval_us
                 )
-                t1 = event_end_time
-                t0 = t1 - time_window_us
-
-                # Use frame_event_end as a tight upper bound to avoid scanning the full stream
-                all_t_window = f['events/t'][:event_end_idx + 1]
-                start_idx = np.searchsorted(all_t_window, t0, side='left')
-                end_idx = event_end_idx + 1  # slice end (exclusive)
+                start_idx, end_idx = fixed_input_event_bounds(
+                    f['events/t'], event_end_time, time_window_us, event_end_idx,
+                )
 
                 x = np.array(f['events/x'][start_idx:end_idx])
                 y = np.array(f['events/y'][start_idx:end_idx])
