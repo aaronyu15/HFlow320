@@ -621,6 +621,7 @@ def evaluate(args):
 
             metrics['canonical_epe'] = canonical['epe']
             metrics['canonical_outliers'] = canonical['outlier_pct']
+            metrics['canonical_strict_gt3_pct'] = canonical['strict_gt3_pct']
             metrics['canonical_aae'] = canonical['aae_deg']
             metrics['canonical_pixels'] = canonical['support_pixels']
             metrics['canonical_coverage'] = canonical['coverage_pct']
@@ -749,6 +750,7 @@ def evaluate(args):
         logger.log_scalar('eval/avg_angular_error_masked', avg_metrics['angular_error_mask'], 0)
         logger.log_scalar('eval/avg_canonical_epe', avg_metrics['canonical_epe'], 0)
         logger.log_scalar('eval/avg_canonical_outliers', avg_metrics['canonical_outliers'], 0)
+        logger.log_scalar('eval/avg_canonical_strict_gt3_pct', avg_metrics['canonical_strict_gt3_pct'], 0)
         logger.log_scalar('eval/avg_canonical_aae', avg_metrics['canonical_aae'], 0)
         logger.log_scalar('eval/avg_canonical_coverage', avg_metrics['canonical_coverage'], 0)
         logger.log_scalar('eval/avg_flow_max', avg_metrics['flow_max'], 0)
@@ -787,7 +789,8 @@ def evaluate(args):
     print(f"  Angular Error (Masked): {avg_metrics['angular_error_mask']:.2f}° ± {avg_metrics['angular_error_mask_std']:.2f}°")
     print(f"  EPE Weighted Angular Error (Masked): {avg_metrics['epe_weighted_angular_error_mask']:.2f}° ± {avg_metrics['epe_weighted_angular_error_mask_std']:.2f}°")
     print(f"  EPE (Canonical Mask): {avg_metrics['canonical_epe']:.4f} ± {avg_metrics['canonical_epe_std']:.4f}")
-    print(f"  Outliers (Canonical Mask): {avg_metrics['canonical_outliers']:.2f}% ± {avg_metrics['canonical_outliers_std']:.2f}%")
+    print(f"  O_3,5 (Canonical Mask): {avg_metrics['canonical_outliers']:.2f}% ± {avg_metrics['canonical_outliers_std']:.2f}%")
+    print(f"  Strict >3 px (Canonical Mask): {avg_metrics['canonical_strict_gt3_pct']:.2f}% ± {avg_metrics['canonical_strict_gt3_pct_std']:.2f}%")
     print(f"  AAE (Canonical Mask): {avg_metrics['canonical_aae']:.2f}° ± {avg_metrics['canonical_aae_std']:.2f}°")
     print(f"  Canonical Mask Coverage: {avg_metrics['canonical_coverage']:.2f}% ± {avg_metrics['canonical_coverage_std']:.2f}%")
     if args.common_crop is not None:
@@ -829,7 +832,8 @@ def evaluate(args):
         f.write(f"  Angular Error (Masked): {avg_metrics['angular_error_mask']:.2f}° ± {avg_metrics['angular_error_mask_std']:.2f}°\n")
         f.write(f"  EPE Weighted Angular Error (Masked): {avg_metrics['epe_weighted_angular_error_mask']:.2f} ± {avg_metrics['epe_weighted_angular_error_mask_std']:.2f}\n")
         f.write(f"  EPE (Canonical Mask): {avg_metrics['canonical_epe']:.4f} ± {avg_metrics['canonical_epe_std']:.4f}\n")
-        f.write(f"  Outliers (Canonical Mask): {avg_metrics['canonical_outliers']:.2f}% ± {avg_metrics['canonical_outliers_std']:.2f}%\n")
+        f.write(f"  O_3,5 (Canonical Mask): {avg_metrics['canonical_outliers']:.2f}% ± {avg_metrics['canonical_outliers_std']:.2f}%\n")
+        f.write(f"  Strict >3 px (Canonical Mask): {avg_metrics['canonical_strict_gt3_pct']:.2f}% ± {avg_metrics['canonical_strict_gt3_pct_std']:.2f}%\n")
         f.write(f"  AAE (Canonical Mask): {avg_metrics['canonical_aae']:.2f}° ± {avg_metrics['canonical_aae_std']:.2f}°\n")
         f.write(f"  Canonical Mask Coverage: {avg_metrics['canonical_coverage']:.2f}% ± {avg_metrics['canonical_coverage_std']:.2f}%\n")
         if args.common_crop is not None:
@@ -846,6 +850,7 @@ def evaluate(args):
             f.write(
                 f"canonical_epe={m['canonical_epe']:.4f}, "
                 f"canonical_outliers={m['canonical_outliers']:.2f}%, "
+                f"canonical_strict_gt3_pct={m['canonical_strict_gt3_pct']:.2f}%, "
                 f"canonical_aae={m['canonical_aae']:.2f}°, "
                 f"canonical_pixels={m['canonical_pixels']}, "
                 f"canonical_coverage={m['canonical_coverage']:.2f}%\n"

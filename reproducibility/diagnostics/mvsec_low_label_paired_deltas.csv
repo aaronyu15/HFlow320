@@ -1,0 +1,7 @@
+support,metric,unit,pair1,pair2,pair3
+event_active,epe,px,-0.232,0.163,-0.005
+event_active,augmented_aae,degree,-14.59,-4.18,-23.84
+event_active,strict_gt3,percentage_point,-6.28,1.40,-4.56
+dense,epe,px,-0.061,0.142,0.050
+dense,augmented_aae,degree,-9.09,-4.36,-14.63
+dense,strict_gt3,percentage_point,-2.91,-0.05,-2.80

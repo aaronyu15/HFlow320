@@ -1,0 +1,17 @@
+{
+  "same_mask-frozen-emflow-four-clip-sensitivity.json": {
+    "receipt_sha256": "b0af8b395ffef24c730ad990c18db7ea29cfe85600a463b3f74403e969474941",
+    "checkpoint_sha256": "cd87a005a1b2aee2111642f18580bd72ffdb71cf168d6f285976c82d3bff14ff",
+    "config_sha256": "53607cc66ab97e0d00be63235bb4f2135e07f93aba1f2bc2d1856774dae232b7"
+  },
+  "virtual_focal_pilot/FOCAL_MATCHED_FLOW_SCORES.json": {
+    "receipt_sha256": "c5aac3a82f2fc75d252cd99ce2ff943e2e59e5938eb7ecf7923421529b5a809d",
+    "checkpoint_sha256": "cd87a005a1b2aee2111642f18580bd72ffdb71cf168d6f285976c82d3bff14ff",
+    "config_sha256": "53607cc66ab97e0d00be63235bb4f2135e07f93aba1f2bc2d1856774dae232b7"
+  },
+  "occlusion_context_pilot/OCCLUSION_MATCHED_FLOW_SCORES.json": {
+    "receipt_sha256": "5e564d3082843f67e4c3b6c7054592b70156fd192cda8a79a724426b2932a8a3",
+    "checkpoint_sha256": "cd87a005a1b2aee2111642f18580bd72ffdb71cf168d6f285976c82d3bff14ff",
+    "config_sha256": "53607cc66ab97e0d00be63235bb4f2135e07f93aba1f2bc2d1856774dae232b7"
+  }
+}
